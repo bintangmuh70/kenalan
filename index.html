@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ada Pesan Spesial Untukmu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float 4s ease-in infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .emoji-big {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: wave 2s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-20deg); }
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .message-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .message-box p {
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            margin: 20px 0;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .response-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: #fff3cd;
+            border-radius: 15px;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .response-box textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            margin-top: 15px;
+        }
+        
+        .response-box textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+        
+        .btn-small {
+            padding: 12px 30px;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        .success-message {
+            color: #28a745;
+            font-size: 1.5em;
+            margin-top: 20px;
+            animation: pulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e3f2fd;
+            border-radius: 15px;
+            border-left: 5px solid #2196F3;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div id="intro-section">
+            <div class="emoji-big">👋</div>
+            <h1>Haiii! 💕</h1>
+            
+            <div class="message-box">
+                <p>Aku punya cara unik buat kenalan sama kamu...</p>
+                <p>Karena aku suka <span class="highlight">coding</span>, jadi aku bikin website kecil ini khusus buat <span class="highlight">kamu</span>! 💻✨</p>
+                <p>Boleh tau nama kamu siapa? 😄</p>
+            </div>
+            
+            <input type="text" id="nameInput" placeholder="Ketik nama kamu di sini...">
+            
+            <br>
+            <button onclick="showIntro()">Lanjut 💕</button>
+        </div>
+        
+        <div id="main-section" class="hidden">
+            <div class="emoji-big">💝</div>
+            <h1>Haiii <span id="displayName" class="highlight"></span>!</h1>
+            
+            <div class="message-box">
+                <p>Perkenalkan, namaku <span class="highlight">Bintang</span> 😊</p>
+                <p>Aku orangnya suka ngoding, tapi kali ini aku compile error nih... soalnya <span class="highlight">kamu</span> nggak ada di variabel kehidupanku 🙈</p>
+                <p>Boleh nggak aku jadiin kamu sebagai <span class="highlight">constant</span> di hidup aku? Supaya nilainya nggak berubah-ubah 💕</p>
+                <p>Aku pengen deh kenalan lebih lanjut sama kamu...</p>
+            </div>
+            
+            <button onclick="showResponse()">Mau Jawab? 💬</button>
+        </div>
+        
+        <div id="response-section" class="hidden">
+            <div class="emoji-big">💌</div>
+            <h1>Yay! 🎉</h1>
+            
+            <div class="response-box">
+                <p><strong>Gimana pendapat kamu? 😊</strong></p>
+                <textarea id="responseText" placeholder="Tulis jawabanmu di sini..."></textarea>
+                <br>
+                <button class="btn-small" onclick="submitResponse()">Kirim 💌</button>
+            </div>
+        </div>
+        
+        <div id="thank-section" class="hidden">
+            <div class="emoji-big">🎊</div>
+            <h1>Terima Kasih <span id="displayName2" class="highlight"></span>! 💕</h1>
+            
+            <div class="message-box">
+                <p class="success-message">✨ Pesanmu sudah tersimpan! ✨</p>
+                <p>Aku senang banget kamu mau baca sampai sini! 😊</p>
+                <p>Kalau kamu mau ngobrol lebih lanjut, hubungi aku ya!</p>
+            </div>
+
+            <div class="contact-info">
+                <p>📱 <strong>WhatsApp:</strong> <a href="https://wa.me/628123456789" target="_blank">0812-3456-7890</a></p>
+                <p>📧 <strong>Email:</strong> <a href="mailto:namaemu@email.com">bintangmuh72@email.com</a></p>
+                <p>📷 <strong>Instagram:</strong> <a href="https://instagram.com/username" target="_blank">@bintangmuh_</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Membuat heart animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+        
+        setInterval(createHeart, 500);
+        
+        function showIntro() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name === '') {
+                alert('Isi nama kamu dulu dong 😊');
+                return;
+            }
+            
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('displayName2').textContent = name;
+            document.getElementById('intro-section').classList.add('hidden');
+            document.getElementById('main-section').classList.remove('hidden');
+        }
+        
+        function showResponse() {
+            document.getElementById('main-section').classList.add('hidden');
+            document.getElementById('response-section').classList.remove('hidden');
+        }
+        
+        function submitResponse() {
+            const name = document.getElementById('nameInput').value.trim();
+            const response = document.getElementById('responseText').value.trim();
+            
+            if (response === '') {
+                alert('Tulis sesuatu dulu dong 😊');
+                return;
+            }
+            
+            // Simpan response ke console (bisa dipantau di browser DevTools)
+            console.log('=== PESAN BARU ===');
+            console.log('Nama:', name);
+            console.log('Pesan:', response);
+            console.log('Waktu:', new Date().toLocaleString('id-ID'));
+            console.log('==================');
+            
+            document.getElementById('response-section').classList.add('hidden');
+            document.getElementById('thank-section').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
